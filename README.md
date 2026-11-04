@@ -10,9 +10,16 @@ Those conditions will ensure that a load balancer cut an instance off during a m
 ## Install
 
 
-In `composer.json` add the requirement. 
+In `composer.json` add the requirement.
 
-The current version requires at least PHP 8.1 and a supported (as at time of release) version of Symfony (4.4, 5.4, 6.0 and 6.1).
+The current version requires at least PHP 8.2 and a supported (as at time of release) version of Symfony (6.4, 7.4 and 8.x).
+```json
+"require": {
+    "corley/maintenance-bundle": "^0.6"
+}
+```
+
+The previous version requires at least PHP 8.1 and a supports versions 4.4, 5.4 and 6.x of Symfony .
 ```json
 "require": {
     "corley/maintenance-bundle": "^0.5"
