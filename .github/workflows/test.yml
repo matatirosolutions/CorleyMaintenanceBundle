@@ -1,26 +1,32 @@
 name: Test
 
-on: [ push ]
+on: [ push, pull_request ]
 
 jobs:
   test:
-    name: Test - php${{ matrix.php }} - symfony:${{ matrix.symfony-version }}
-    runs-on: ubuntu-20.04
+    name: PHP ${{ matrix.php }} - Symfony ${{ matrix.symfony-version }}
+    runs-on: ubuntu-latest
     env:
       SYMFONY_REQUIRE: ${{ matrix.symfony-version }}
     strategy:
+      fail-fast: false
       matrix:
-        php:
-          - '7.2'
-          - '7.3'
-          - '7.4'
-        symfony-version:
-          - '~3.4'
-          - "~4.4"
-          - "~5.4"
+        include:
+          - php: '8.2'
+            symfony-version: '~6.4'
+          - php: '8.3'
+            symfony-version: '~6.4'
+          - php: '8.2'
+            symfony-version: '~7.4'
+          - php: '8.3'
+            symfony-version: '~7.4'
+          - php: '8.4'
+            symfony-version: '~7.4'
+          - php: '8.4'
+            symfony-version: '~8.0'
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -29,22 +35,15 @@ jobs:
           ini-values: memory_limit=-1
           tools: composer
 
-      - name: Get Composer Cache Directory
-        id: composer-cache
-        run: echo "::set-output name=dir::$(composer config cache-files-dir)"
-
-      - name: Cache dependencies
-        uses: actions/cache@v2
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
-          restore-keys: ${{ runner.os }}-composer-${{ matrix.php }}
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-php${{ matrix.php }}-sf${{ matrix.symfony-version }}-${{ hashFiles('**/composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-php${{ matrix.php }}-sf${{ matrix.symfony-version }}-
 
-      - name: Composer selfupdate
-        run: composer selfupdate
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction
 
-      - name: Require symfony/framework-bundle
-        run: composer require symfony/framework-bundle:${{ matrix.symfony-version }}
-
-      - name: Run phpunit
+      - name: Run tests
         run: vendor/bin/phpunit
