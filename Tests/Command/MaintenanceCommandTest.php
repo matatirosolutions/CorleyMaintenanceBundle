@@ -15,7 +15,7 @@ class MaintenanceCommandTest extends TestCase
         $this->runner = $this->createMock('Corley\\MaintenanceBundle\\Maintenance\\Runner', array(), array(), '', false, false);
 
         $application = new Application();
-        $application->add(new MaintenanceCommand($this->runner));
+        $application->addCommand(new MaintenanceCommand($this->runner));
 
         $command = $application->find('corley:maintenance:lock');
         $commandTester = new CommandTester($command);

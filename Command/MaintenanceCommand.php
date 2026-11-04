@@ -5,7 +5,7 @@ use Symfony\Component\Console\Input\InputArgument;
 
 class MaintenanceCommand extends BaseMaintenanceCommand
 {
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName("corley:maintenance:lock")

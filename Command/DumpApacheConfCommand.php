@@ -20,7 +20,7 @@ class DumpApacheConfCommand extends Command
     }
 
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName("corley:maintenance:dump-apache")
@@ -33,7 +33,7 @@ EOF
         );
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln(<<<EOF
 Open your .htaccess file and paste the following lines before any other rewrite rules:

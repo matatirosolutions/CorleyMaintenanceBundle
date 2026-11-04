@@ -5,7 +5,7 @@ use Symfony\Component\Console\Input\InputArgument;
 
 class SoftMaintenanceCommand extends BaseMaintenanceCommand
 {
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName("corley:maintenance:soft-lock")

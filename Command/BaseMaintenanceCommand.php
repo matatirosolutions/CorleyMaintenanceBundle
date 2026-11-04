@@ -18,7 +18,7 @@ class BaseMaintenanceCommand extends Command
         $this->runner = $runner;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->setName("corley:maintenance:lock")
@@ -26,15 +26,10 @@ class BaseMaintenanceCommand extends Command
             ->setDefinition(array(
                 new InputArgument('status', InputArgument::REQUIRED, 'The final status')
             ))
-            ->setHelp(<<<EOF
-Enable or Disable the Maintenance mode
-
-    <info>php app/console corley:maintenance:lock on</info>
-EOF
-        );
+            ->setHelp('Enable or Disable the Maintenance mode');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $status = $input->getArgument("status");
 
@@ -46,10 +41,7 @@ EOF
         return 0;
     }
 
-    /**
-     * @see Command
-     */
-    protected function interact(InputInterface $input, OutputInterface $output)
+    protected function interact(InputInterface $input, OutputInterface $output): void
     {
         if (!$input->getArgument('status')) {
             $helper = $this->getHelper("question");

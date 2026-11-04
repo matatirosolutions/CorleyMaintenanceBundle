@@ -2,7 +2,6 @@
 namespace Corley\MaintenanceBundle\Listener;
 
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Event\GetResponseEvent;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 class SoftLockListener
@@ -27,19 +26,12 @@ class SoftLockListener
         $this->whitePaths = array_replace(array("/^\/_/"), $whitePaths);
     }
 
-    public function setRequestStack($requestStack)
+    public function setRequestStack($requestStack): void
     {
         $this->requestStack = $requestStack;
     }
 
-    /**
-     * @param GetResponseEvent|RequestEvent $event
-     *
-     * Note: To enable support for all currently supported versions of Symfony we can't
-     * typehint the event since the event class changed between SF 4.4 and 5.0. As Nicolas
-     * explained it the class isn't deprecated in 4.4 because the replacement relies on it.
-     */
-    public function onKernelRequest($event)
+    public function onKernelRequest(RequestEvent $event): void
     {
         if ($this->isUnderMaintenance()) {
             $response = new Response();
@@ -51,13 +43,13 @@ class SoftLockListener
         }
     }
 
-    private function isUnderMaintenance()
+    private function isUnderMaintenance(): bool
     {
         $path = $this->requestStack->getCurrentRequest()->getPathInfo();
         return ($this->lock && $this->isIpNotAuthorized() && $this->isPathUnderMaintenance($path));
     }
 
-    private function isIpNotAuthorized()
+    private function isIpNotAuthorized(): bool
     {
         $currentIp = $this->requestStack->getCurrentRequest()->getClientIp();
         foreach ($this->whiteIps as $allowedIp) {
@@ -69,7 +61,7 @@ class SoftLockListener
         return true;
     }
 
-    private function isPathUnderMaintenance($path)
+    private function isPathUnderMaintenance($path): bool
     {
         foreach ($this->whitePaths as $pattern) {
             if (preg_match($pattern, $path)) {

@@ -15,7 +15,7 @@ class DumpCommandTest extends TestCase
     public function testDumpApacheConfig()
     {
         $application = new Application();
-        $application->add(new DumpApacheConfCommand($this->hardLock));
+        $application->addCommand(new DumpApacheConfCommand($this->hardLock));
 
         $command = $application->find('corley:maintenance:dump-apache');
         $commandTester = new CommandTester($command);
@@ -27,7 +27,7 @@ class DumpCommandTest extends TestCase
     public function testDumpNginxConfig()
     {
         $application = new Application();
-        $application->add(new DumpNginxConfCommand($this->hardLock));
+        $application->addCommand(new DumpNginxConfCommand($this->hardLock));
 
         $command = $application->find('corley:maintenance:dump-nginx');
         $commandTester = new CommandTester($command);
